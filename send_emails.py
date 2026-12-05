@@ -4,8 +4,8 @@ import pandas as pd
 from datetime import date, timedelta
 from email.message import EmailMessage
 
-EMAIL = os.environ["OUTLOOK_EMAIL"]
-PASSWORD = os.environ["OUTLOOK_APP_PASSWORD"]
+EMAIL = os.environ["GMAIL_ADDRESS"]
+PASSWORD = os.environ["GMAIL_APP_PASSWORD"]
 
 df = pd.read_csv("Recruiters.csv")
 
@@ -47,10 +47,9 @@ Akshay Shukla
             filename="Mainframe_Resume.pdf"
         )
 
-    with smtplib.SMTP("smtp.office365.com", 587) as smtp:
-        smtp.starttls()
-        smtp.login(EMAIL, PASSWORD)
-        smtp.send_message(msg)
+with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as smtp:
+    smtp.login(EMAIL, PASSWORD)
+    smtp.send_message(msg)
 
     df.at[index, "LastSentDate"] = str(today)
     df.at[index, "NextEligibleDate"] = str(today + timedelta(days=30))

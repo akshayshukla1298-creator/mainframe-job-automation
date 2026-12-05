@@ -1,5 +1,6 @@
 import os
 import smtplib
+import ssl
 import pandas as pd
 from datetime import date, timedelta
 from email.message import EmailMessage
